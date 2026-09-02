@@ -14,17 +14,13 @@ We do not have servers that store your books, reading sessions, notes, covers, r
 
 ## Anonymous Usage Analytics
 
-Dewey can collect anonymous, aggregated usage signals to help us improve the app. This is optional and disabled until you explicitly opt in.
-
-No analytics are sent before you consent. Dewey asks for your choice during onboarding, and if you decline, nothing is sent.
-
-You can change your mind at any time in **Settings -> Privacy -> Anonymous Analytics**. Turning the toggle off stops analytics immediately and rotates the anonymous installation ID so future events are no longer grouped with earlier ones from your device.
+Dewey requests permission through Apple’s App Tracking Transparency prompt after onboarding. Anonymous analytics are collected only when you authorize that system prompt. If permission is denied or restricted, analytics remain disabled. You can manage this permission in iOS Settings > Privacy & Security > Tracking.
 
 Analytics events only include low-cardinality, bucketed values such as screen names or coarse session-duration ranges. No book titles, authors, notes, ratings, ISBNs, search text, or other content you enter is sent.
 
 Analytics are not linked to your identity, Apple ID, name, email, or any advertising identifier. Dewey does not track you across other apps or websites.
 
-If you opt in, Dewey generates a random, app-only installation ID on your device solely to group analytics events within Dewey. It is not derived from personal information and is rotated whenever you opt out or reset app data.
+When you authorize analytics, Dewey generates a random, app-only installation ID on your device solely to group analytics events within Dewey. It is not derived from personal information and is removed when you reset app data.
 
 TelemetryDeck is the analytics provider. You can view TelemetryDeck's privacy policy [here](https://telemetrydeck.com/privacy/).
 
@@ -38,7 +34,7 @@ If iCloud sync is enabled, Apple handles syncing your library through your perso
 
 ## Data Control
 
-Dewey includes settings to export your library as CSV, manage analytics consent in **Settings -> Privacy -> Anonymous Analytics**, and delete all app library data and app preferences from the app. Deleting app data also removes the anonymous analytics ID.
+Dewey includes settings to export your library as CSV and delete all app library data and app preferences from the app. You can manage analytics permission in iOS Settings > Privacy & Security > Tracking. Deleting app data also removes the anonymous analytics ID.
 
 ## Contact Us
 
