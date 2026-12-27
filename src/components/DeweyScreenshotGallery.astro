@@ -2,122 +2,135 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-interface Screenshot {
-    src: ImageMetadata;
-    alt: string;
-}
-
 interface Props {
-    screenshots: Screenshot[];
+    title: string;
 }
 
-const { screenshots } = Astro.props;
+const { title } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+    "../assets/images/apps/dewey/{screenshots,ipad}/*.png",
+    { eager: true },
+);
+const captions: Record<string, string> = {
+    "01-library": "Library shelves and reading progress for Jane Eyre",
+    "02-streak": "31-day reading streak and calendar of active days",
+    "03-widgets": "Home Screen widgets for the current book, reading goal and streak",
+    "04-timer": "Lock Screen Live Activity with reading timer controls",
+    "05-achievements": "Collection of achievement cards with repeat counts",
+    "06-progress": "Book details with progress and reading history",
+    "07-stats": "Reading goals, all-time stats and Reading Rhythm",
+    "08-log": "Reading log with pages and minutes for each session",
+    "09-search": "Book search results for Jane Eyre",
+    "10-private": "Private library in grid view with book covers in dark mode",
+};
+const devices = [
+    { name: "iPhone", folder: "screenshots", width: 240 },
+    { name: "iPad", folder: "ipad", width: 392 },
+];
 ---
 
-<section class="screenshot-gallery" aria-labelledby="dewey-gallery-title">
-    <header class="gallery-header">
-        <h2 id="dewey-gallery-title">Dewey in action</h2>
-        <p>Swipe or scroll to explore the app.</p>
+<section aria-labelledby="gallery-title">
+    <header>
+        <h2 id="gallery-title">{title}</h2>
+        <fieldset>
+            <legend>Screenshot device</legend>
+            {devices.map(({ name }, index) => (
+                <label>
+                    <input type="radio" name="device" value={name} checked={index === 0} />
+                    {name}
+                </label>
+            ))}
+        </fieldset>
     </header>
-    <div
-        class="gallery-scroller"
-        tabindex="0"
-        aria-label="Dewey app screenshots"
-    >
-        <ul class="screenshot-list">
-            {
-                screenshots.map((screenshot, index) => (
-                    <li class="screenshot-item">
+    {devices.map(({ folder, name, width }) => (
+        <ul class={folder} tabindex="0" aria-label={`Dewey ${name} screenshots, scroll horizontally`}>
+            {Object.entries(captions).map(([key, caption]) => {
+                const image = images[`../assets/images/apps/dewey/${folder}/${key}.png`];
+                return image && (
+                    <li>
                         <Image
-                            src={screenshot.src}
-                            alt={screenshot.alt}
-                            class="screenshot-image"
-                            widths={[480, 720, 960]}
-                            sizes="(min-width: 37.5rem) 16rem, 78vw"
+                            src={image.default}
+                            alt={`${caption} in Dewey on ${name}`}
+                            width={width * 2}
+                            widths={[width, width * 2, width * 3]}
+                            sizes={`(min-width: 36rem) ${width / 16}rem, 76vw`}
                             format="webp"
-                            quality={80}
-                            loading={index === 0 ? "eager" : "lazy"}
-                            decoding="async"
+                            quality={85}
+                            loading={name === "iPhone" && key === "01-library" ? "eager" : "lazy"}
                         />
                     </li>
-                ))
-            }
+                );
+            })}
         </ul>
-    </div>
+    ))}
+    <p>Swipe or scroll sideways to see more screenshots.</p>
 </section>
 
 <style>
-    .screenshot-gallery {
-        margin-bottom: 2rem;
-    }
-
-    .gallery-header {
+    header {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
         margin-bottom: 1rem;
     }
-
-    .gallery-header h2 {
-        font-family: var(--font-family-display);
-        font-size: 1.5rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.35rem;
-    }
-
-    .gallery-header p {
-        color: var(--color-text-muted);
-        font-family: var(--font-family-sans);
-        font-size: 0.95rem;
-        margin: 0;
-    }
-
-    .gallery-scroller {
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        padding: 0.25rem 0 0.85rem;
-        scroll-snap-type: x mandatory;
-        scrollbar-color: var(--color-border) transparent;
-        scrollbar-width: thin;
-    }
-
-    .gallery-scroller:focus-visible {
-        border-radius: 1rem;
-        outline: 2px solid var(--color-text);
-        outline-offset: 0.25rem;
-    }
-
-    .screenshot-list {
+    h2 { margin: 0; font-size: 1.45rem; }
+    fieldset {
         display: flex;
-        gap: 0.85rem;
-        list-style: none;
+        padding: 0.2rem;
         margin: 0;
-        padding: 0;
-    }
-
-    .screenshot-item {
-        flex: 0 0 78%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-    }
-
-    .screenshot-image {
-        background: var(--color-bg);
+        border-radius: 2rem;
         border: 1px solid var(--color-border);
-        border-radius: 1.25rem;
-        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
-        display: block;
-        height: auto;
+        background: var(--color-bg);
+    }
+    legend, input {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 0.0625rem;
+        height: 0.0625rem;
+    }
+    label {
+        border-radius: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+    }
+    label:has(:checked) {
+        background: var(--color-text);
+        color: var(--color-bg);
+    }
+    label:has(:focus-visible), ul:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 0.2rem;
+    }
+    section:has([value="iPhone"]:checked) .ipad,
+    section:has([value="iPad"]:checked) .screenshots { display: none; }
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        padding: 0 0 0.75rem;
+        margin: 0;
+    }
+    li {
+        flex: 0 0 min(76vw, 15rem);
+        scroll-snap-align: start;
+    }
+    .ipad li { flex-basis: min(76vw, 24.5rem); }
+    img {
         width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 1rem;
     }
-
-    @media (min-width: 37.5rem) {
-        .screenshot-item {
-            flex-basis: 16rem;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .gallery-scroller {
-            scroll-behavior: auto;
-        }
+    p {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+        margin: 0;
     }
 </style>

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "test:dewey": "npm run build && node scripts/check-dewey-page.mjs",
     "test:privacy": "npm run build && node scripts/check-privacy-analytics.mjs",
     "preview": "astro preview",
     "astro": "astro"
