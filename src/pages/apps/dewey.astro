@@ -1,377 +1,187 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import DeweyScreenshotGallery from "../../components/DeweyScreenshotGallery.astro";
-
 import { Image } from "astro:assets";
-import deweyIcon from "../../assets/images/apps/dewey/icon.png";
-import type { ImageMetadata } from "astro";
+import icon from "../../assets/images/apps/dewey/icon.png";
+import library from "../../assets/images/apps/dewey/screenshots/01-library.png";
 
-interface DeweyScreenshot {
-    src: ImageMetadata;
-    alt: string;
-}
-
-const screenshotModules = import.meta.glob<{ default: ImageMetadata }>(
-    "../../assets/images/apps/dewey/screenshots/*",
-    { eager: true },
-);
-
-const screenshots: DeweyScreenshot[] = Object.entries(screenshotModules)
-    .sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath))
-    .map(([path, module]) => {
-        const label = path
-            .replace(/^.*\//, "")
-            .replace(/^\d+-/, "")
-            .replace(/\.[^.]+$/, "")
-            .replace(/[-_]/g, " ");
-
-        return {
-            src: module.default,
-            alt: `Dewey ${label} screen`,
-        };
-    });
+// Switch after App Store Connect marks 1.1.0 ready for distribution.
+const inReview = true;
+const store = "https://apps.apple.com/app/id6776903434";
+const description = "Dewey is a private book tracker for iPhone and iPad. Scan barcodes, log pages and time, and track reading streaks without an account, ads or a social feed.";
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const application = {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": url + "#app",
+    name: "Dewey",
+    alternateName: inReview ? "Dewey: Reading Tracker" : "Dewey: Book & Reading Tracker",
+    description,
+    url,
+    author: { "@type": "Person", name: "Lachlan Eagling", url: new URL("/about/", Astro.site).href },
+    image: new URL(icon.src, Astro.site).href,
+    screenshot: new URL(library.src, Astro.site).href,
+    applicationCategory: "Books",
+    operatingSystem: ["iOS 26 or later", "iPadOS 26 or later"],
+    downloadUrl: store,
+    installUrl: store,
+    sameAs: store,
+    offers: {
+        "@type": "Offer", url: store, price: 0, priceCurrency: "USD",
+        description: "Free download. Full access requires a Dewey Premium subscription.",
+    },
+};
+const features = [
+    ["Build a reading list", "Scan a barcode, search by title, author or ISBN, or add a book by hand. Switch between a list and a grid of covers, and choose your own accent colour."],
+    ["Time a reading session", "Pause and resume the reading timer from your Lock Screen or follow it in the Dynamic Island on supported iPhones. Dewey saves unfinished sessions if the app closes."],
+    ["Keep a reading journal", "Log pages and minutes afterwards if you forgot to start the timer. Leave a private note about a passage you loved, then rate the book when you finish."],
+    ["Set a goal you can see", "Try 20 minutes a day or two books a month. Set daily, monthly or yearly targets for books, pages or time. Home Screen widgets show your current book, goal and streak."],
+    ["Find your reading rhythm", "Check the calendar for days you read and the Reading Rhythm chart for when you read most. Compare personal records and see how often you’ve earned each repeatable achievement card."],
+];
 ---
 
-<Layout>
-    <div class="app-detail-container">
-        <div class="app-hero-card">
-            <div class="hero-glow"></div>
-            <div class="hero-inner">
-                <div class="app-icon-container">
-                    <Image
-                        src={deweyIcon}
-                        alt="Dewey App Icon"
-                        class="app-icon"
-                        width={160}
-                        height={160}
-                    />
-                </div>
-                <div class="app-title-section">
-                    <h1 class="app-title">Dewey</h1>
-                    <p class="app-tagline">
-                        Private reading tracker & library
-                    </p>
-                    <a
-                        href="https://apps.apple.com/us/app/dewey-reading-tracker/id6776903434"
-                        class="download-button"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Download on the App Store
-                    </a>
-                </div>
+<Layout title="Dewey – Book & Reading Tracker for iPhone and iPad" description={description} ogImage={icon.src}>
+    <Fragment slot="head">
+        <meta name="apple-itunes-app" content="app-id=6776903434" />
+        <meta property="og:image:alt" content="Dewey’s open book app icon" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(application)} />
+    </Fragment>
+
+    <article>
+        <header class="hero">
+            <Image src={icon} alt="" width={120} height={120} densities={[1, 2, 3]} loading="eager" />
+            <h1>Dewey<span>Private book tracker for iPhone and iPad</span></h1>
+            <div>
+                <p>Scan a book, log the pages you read and watch your streak grow. Your reading history stays private. No account, ads or social feed.</p>
+                <a href={store} class="download" id="dewey-hero">Download on the App Store</a>
+                <small>Free download · Full access requires Premium</small>
             </div>
-        </div>
+        </header>
 
-        <DeweyScreenshotGallery screenshots={screenshots} />
+        <DeweyScreenshotGallery title={inReview ? "Dewey 1.1 preview" : "Dewey in action"} />
 
-        <div class="content-section">
-            <section class="description prose-section">
-                <h2>About Dewey</h2>
-                <div class="prose-content">
-                    <p>
-                        Dewey is a private reading tracker for building a
-                        library, logging every reading session, and watching
-                        your habit grow over time.
-                    </p>
-                    <p>
-                        No account, no social feed, no ads. Your books,
-                        reading sessions, notes, and covers stay on your device
-                        and can sync through your personal iCloud account.
-                    </p>
-                    <p>
-                        Dewey is free to download and requires a Dewey Premium
-                        subscription for full access.
-                    </p>
+        <section class="features">
+            <h2>Reading with Dewey {inReview && "1.1"}</h2>
+            {inReview && <p class="notice">Version 1.1 is awaiting App Store review. The screenshots above show the update, including the new timer, widgets, flexible goals and Reading Rhythm chart. You can download version 1.0 today.</p>}
+            {features.map(([heading, copy]) => (
+                <div>
+                    <h3>{heading}</h3>
+                    <p>{copy}</p>
                 </div>
-            </section>
+            ))}
+        </section>
 
-            <section class="features prose-section">
-                <h2>Features</h2>
-                <ul class="styled-list">
-                    <li>
-                        Add books by searching title or author, entering an
-                        ISBN, scanning a barcode, or adding details manually
-                    </li>
-                    <li>
-                        Organise your library by reading status, author,
-                        publisher, rating, and progress
-                    </li>
-                    <li>
-                        Log pages read, reading time, dates, and private notes
-                        for each session
-                    </li>
-                    <li>
-                        Track annual reading goals, daily page goals, current
-                        streaks, weekly activity, pages read, and reading time
-                    </li>
-                    <li>
-                        Unlock achievements for streaks, pages, finished books,
-                        notes, ratings, and comeback moments
-                    </li>
-                    <li>
-                        Export your library as CSV or delete all app data from
-                        settings
-                    </li>
-                </ul>
-            </section>
+        <section class="questions">
+            <h2>Before you download</h2>
+            <h3>Can I sync my library between iPhone and iPad?</h3>
+            <p>Yes. Dewey stores your books on your device and can sync them through your personal iCloud account. To back up your library, open Dewey Settings and tap Export Library as CSV. Dewey requires iOS 26 or iPadOS 26 or later.</p>
+            <h3>Who can see my reading history?</h3>
+            <p>Your history stays on your devices and in your personal iCloud account if sync is enabled. Dewey has no public profiles. Book searches and barcode lookups go to Google Books. Your library and private notes stay out of those requests. Anonymous app analytics are off by default. You can change this in Dewey Settings under Privacy.</p>
+            <h3>How much does Dewey cost?</h3>
+            <p>Dewey is free to download. Full access, including an unlimited library, achievements and streak tools, requires Dewey Premium. In the US, plans cost US$2.99 a month or US$19.99 a year and renew automatically unless cancelled. Check the App Store for local pricing.</p>
+            <p>Eligible new subscribers get a 7-day free trial.</p>
+            <a href={store} class="download" id="dewey-pricing">Download on the App Store</a>
+        </section>
 
-            <section class="support prose-section">
-                <h2>Support</h2>
-                <ul class="styled-list">
-                    <li>
-                        Restore a subscription: open Dewey Settings > Dewey
-                        Premium and tap Restore Purchases
-                    </li>
-                    <li>
-                        Change or cancel a subscription: open the Settings app,
-                        tap your name, then Subscriptions
-                    </li>
-                    <li>
-                        Back up your library: open Dewey Settings and tap Export
-                        Library as CSV
-                    </li>
-                </ul>
-            </section>
+        <section>
+            <h2>Subscription support</h2>
+            <p>To restore a purchase, open Dewey Settings, select Dewey Premium and tap Restore Purchases.</p>
+            <p>To change or cancel your plan, open the Settings app on your iPhone or iPad, tap your name and choose Subscriptions.</p>
+        </section>
 
-            <section class="privacy prose-section">
-                <h2>Privacy Policy</h2>
-                <div class="prose-content">
-                    <p>
-                        Dewey is designed to keep your reading history private.
-                        I do not have servers that store your library. Book
-                        lookup uses the Google Books API when you search or scan
-                        for a book. Anonymous usage analytics are off by default
-                        and can be turned on or off in Dewey Settings > Privacy.
-                    </p>
-                    <a href="/apps/dewey/privacy" class="action-link"
-                        >Read full Privacy Policy -></a
-                    >
-                </div>
-            </section>
-
-            <section class="contact prose-section">
-                <h2>Contact</h2>
-                <div class="prose-content">
-                    <p>
-                        For support, feedback, or any other inquiries related to
-                        Dewey, please reach out via email.
-                    </p>
-                    <a
-                        href="mailto:hello@lachlaneagling.com"
-                        class="action-link">hello@lachlaneagling.com -></a
-                    >
-                </div>
-            </section>
-        </div>
-    </div>
+        <footer>
+            <a href="mailto:hello@lachlaneagling.com">Email Dewey support</a>
+            <a href="/apps/dewey/privacy/">Privacy policy</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+        </footer>
+    </article>
 </Layout>
 
 <style>
-    .app-detail-container {
-        max-width: 700px;
-        margin: 0 auto;
-        animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 3rem);
     }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .app-hero-card {
-        position: relative;
-        margin-bottom: 4rem;
-        margin-top: 1rem;
-        border-radius: 24px;
-    }
-
-    .hero-glow {
-        position: absolute;
-        inset: -20px;
-        background: radial-gradient(
-            circle at 50% 50%,
-            color-mix(in srgb, var(--color-text) 10%, transparent),
-            transparent 70%
-        );
-        opacity: 0.5;
-        z-index: 0;
-        filter: blur(20px);
-        border-radius: 24px;
-    }
-
-    .hero-inner {
-        position: relative;
-        background: color-mix(in srgb, var(--color-bg) 70%, transparent);
-        border: 1px solid var(--color-border);
-        border-radius: 24px;
-        padding: 3rem;
-        display: flex;
-        flex-direction: column;
+    .hero {
+        display: grid;
+        grid-template-columns: clamp(4rem, 18vw, 7.5rem) 1fr;
         align-items: center;
-        gap: 2.5rem;
-        z-index: 1;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        gap: 1.25rem;
     }
-
-    @media (min-width: 600px) {
-        .hero-inner {
-            flex-direction: row;
-            align-items: flex-start;
-            padding: 4rem 3rem;
-            gap: 3rem;
-        }
-    }
-
-    .app-icon-container {
-        width: 140px;
-        height: 140px;
-        flex-shrink: 0;
-        position: relative;
-    }
-
-    .app-icon {
+    .hero img {
         width: 100%;
-        height: 100%;
-        object-fit: contain;
-        filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.2));
+        height: auto;
+        border-radius: 23%;
+        box-shadow: 0 8px 20px #0002;
     }
-
-    .app-title-section {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    @media (min-width: 600px) {
-        .app-title-section {
-            align-items: flex-start;
-            text-align: left;
-        }
-    }
-
-    .app-title {
-        font-family: var(--font-family-display);
-        font-size: clamp(2.5rem, 6vw, 3.75rem);
-        font-weight: 700;
+    h1 {
+        font-size: clamp(2.6rem, 8vw, 4rem);
+        letter-spacing: -0.05em;
+        line-height: 1;
         margin: 0;
-        letter-spacing: -0.04em;
-        line-height: 0.95;
-        background: linear-gradient(
-            135deg,
-            var(--color-text) 0%,
-            var(--color-text-muted) 100%
-        );
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
     }
-
-    .app-tagline {
-        font-family: var(--font-family-sans);
-        font-size: 1.125rem;
-        color: var(--color-text-muted);
-        margin: 1rem 0 2rem;
-        line-height: 1.5;
-    }
-
-    .download-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-family-mono);
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        text-decoration: none;
-        color: var(--color-bg);
-        background: var(--color-text);
-        padding: 0.9rem 1.3rem;
-        border-radius: 999px;
-        transition:
-            transform 0.2s ease,
-            box-shadow 0.2s ease,
-            background 0.2s ease;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .download-button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
-        background: color-mix(in srgb, var(--color-text) 92%, white);
-    }
-
-    .content-section {
-        display: grid;
-        gap: 2rem;
-    }
-
-    .prose-section {
-        background: color-mix(in srgb, var(--color-bg) 68%, transparent);
-        border: 1px solid var(--color-border);
-        border-radius: 20px;
-        padding: 2rem;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-
-    .prose-section h2 {
-        font-family: var(--font-family-display);
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin: 0 0 1rem;
-        letter-spacing: -0.02em;
-    }
-
-    .prose-content p,
-    .styled-list li {
-        font-family: var(--font-family-sans);
-        color: var(--color-text-muted);
-        font-size: 1rem;
-        line-height: 1.75;
-    }
-
-    .prose-content p {
-        margin: 0 0 1rem;
-    }
-
-    .prose-content p:last-child {
-        margin-bottom: 0;
-    }
-
-    .styled-list {
-        margin: 0;
-        padding-left: 1.25rem;
-        display: grid;
-        gap: 0.85rem;
-    }
-
-    .action-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 1rem;
-        font-family: var(--font-family-mono);
-        font-size: 0.85rem;
+    h1 span {
+        display: block;
+        font-size: clamp(1.05rem, 3vw, 1.5rem);
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--color-text);
-        text-decoration: none;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-top: 0.45rem;
     }
-
-    .action-link:hover {
+    .hero div { grid-column: 1 / -1; }
+    p, small {
+        margin: 0;
+        color: var(--color-text-muted);
+        line-height: 1.65;
+    }
+    small { display: block; margin-top: 0.65rem; }
+    .download {
+        display: inline-block;
+        text-align: center;
+        background: var(--color-accent);
+        color: var(--color-bg);
+        font-weight: 600;
+        padding: 0.95rem clamp(0.9rem, 4vw, 1.5rem);
+        border-radius: 2rem;
+        margin-top: 1.25rem;
+    }
+    .download:hover { opacity: 0.85; }
+    h2 { font-size: 1.8rem; margin: 0; }
+    h2 + p:not(.notice) { margin-top: 1rem; }
+    h3 { font-size: 1.2rem; margin: 0 0 0.55rem; }
+    .features {
+        display: grid;
+        gap: 1.5rem;
+    }
+    .features h2, .notice { grid-column: 1 / -1; }
+    .notice {
+        background: var(--color-hover-bg);
+        color: var(--color-text);
+        border-radius: 1rem;
+        padding: 1rem 1.25rem;
+    }
+    .questions {
+        padding: clamp(1.25rem, 5vw, 2.25rem);
+        border: 1px solid var(--color-border);
+        background: var(--color-bg);
+        border-radius: 1.5rem;
+    }
+    .questions h3 { margin-top: 1.6rem; }
+    p + p { margin-top: 0.75rem; }
+    footer {
+        display: flex;
+        gap: 0.75rem 1.5rem;
+        flex-wrap: wrap;
+        font-size: 0.925rem;
         text-decoration: underline;
-        text-underline-offset: 0.18em;
+        text-underline-offset: 0.2em;
+    }
+    @media (min-width: 40rem) {
+        .hero { column-gap: 2rem; }
+        .hero div { grid-column: 2; }
+        .hero p { font-size: 1.075rem; }
+        .features { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .features div:last-child { grid-column: 1 / -1; }
     }
 </style>
