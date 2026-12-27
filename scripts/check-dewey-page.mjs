@@ -9,7 +9,7 @@ const store = "https://apps.apple.com/app/id6776903434";
 assert.match(html, /<title>Dewey.*Reading Tracker/);
 assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
 assert.ok(html.includes('name="apple-itunes-app" content="app-id=6776903434"'));
-assert.doesNotMatch(html, /Public Beta|View in TestFlight/);
+assert.doesNotMatch(html, /\b(preview|beta|TestFlight)\b|awaiting App Store review/i);
 
 const links = [...html.matchAll(/<a href="([^"]+)"[^>]*>Download on the App Store<\/a>/g)];
 assert.deepEqual(links.map(([, href]) => href), [store, store]);

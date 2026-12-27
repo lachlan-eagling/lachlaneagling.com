@@ -2,11 +2,6 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-interface Props {
-    title: string;
-}
-
-const { title } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>(
     "../assets/images/apps/dewey/{screenshots,ipad}/*.png",
     { eager: true },
@@ -31,7 +26,7 @@ const devices = [
 
 <section aria-labelledby="gallery-title">
     <header>
-        <h2 id="gallery-title">{title}</h2>
+        <h2 id="gallery-title">Dewey in action</h2>
         <fieldset>
             <legend>Screenshot device</legend>
             {devices.map(({ name }, index) => (

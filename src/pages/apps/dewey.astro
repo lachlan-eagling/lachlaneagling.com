@@ -5,8 +5,6 @@ import { Image } from "astro:assets";
 import icon from "../../assets/images/apps/dewey/icon.png";
 import library from "../../assets/images/apps/dewey/screenshots/01-library.png";
 
-// Switch after App Store Connect marks 1.1.0 ready for distribution.
-const inReview = true;
 const store = "https://apps.apple.com/app/id6776903434";
 const description = "Dewey is a private book tracker for iPhone and iPad. Scan barcodes, log pages and time, and track reading streaks without an account, ads or a social feed.";
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -15,7 +13,7 @@ const application = {
     "@type": "MobileApplication",
     "@id": url + "#app",
     name: "Dewey",
-    alternateName: inReview ? "Dewey: Reading Tracker" : "Dewey: Book & Reading Tracker",
+    alternateName: "Dewey: Book & Reading Tracker",
     description,
     url,
     author: { "@type": "Person", name: "Lachlan Eagling", url: new URL("/about/", Astro.site).href },
@@ -58,11 +56,10 @@ const features = [
             </div>
         </header>
 
-        <DeweyScreenshotGallery title={inReview ? "Dewey 1.1 preview" : "Dewey in action"} />
+        <DeweyScreenshotGallery />
 
         <section class="features">
-            <h2>Reading with Dewey {inReview && "1.1"}</h2>
-            {inReview && <p class="notice">Version 1.1 is awaiting App Store review. The screenshots above show the update, including the new timer, widgets, flexible goals and Reading Rhythm chart. You can download version 1.0 today.</p>}
+            <h2>Reading with Dewey</h2>
             {features.map(([heading, copy]) => (
                 <div>
                     <h3>{heading}</h3>
@@ -148,19 +145,13 @@ const features = [
     }
     .download:hover { opacity: 0.85; }
     h2 { font-size: 1.8rem; margin: 0; }
-    h2 + p:not(.notice) { margin-top: 1rem; }
+    h2 + p { margin-top: 1rem; }
     h3 { font-size: 1.2rem; margin: 0 0 0.55rem; }
     .features {
         display: grid;
         gap: 1.5rem;
     }
-    .features h2, .notice { grid-column: 1 / -1; }
-    .notice {
-        background: var(--color-hover-bg);
-        color: var(--color-text);
-        border-radius: 1rem;
-        padding: 1rem 1.25rem;
-    }
+    .features h2 { grid-column: 1 / -1; }
     .questions {
         padding: clamp(1.25rem, 5vw, 2.25rem);
         border: 1px solid var(--color-border);
