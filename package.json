@@ -8,7 +8,9 @@
     "test:dewey": "npm run build && node scripts/check-dewey-page.mjs",
     "test:privacy": "npm run build && node scripts/check-privacy-analytics.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "social-card": "node scripts/social-card.mjs",
+    "test:social": "node --test scripts/social-card.test.mjs && npm run build && node scripts/check-social-cards.mjs"
   },
   "dependencies": {
     "astro": "^5.17.1"

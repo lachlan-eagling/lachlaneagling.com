@@ -1,0 +1,14 @@
+{
+  "dewey": {
+    "name": "Dewey",
+    "headline": "Finally get through that pile of books.",
+    "subtitle": "Private book tracker for iPhone and iPad",
+    "priceLine": "Subscription app. 7-day free trial for eligible new subscribers.",
+    "title": "Dewey: get through that pile of books",
+    "description": "Dewey helps you read a little each day, with timers, streaks and goals. No account, no feed.",
+    "alt": "Dewey: Finally get through that pile of books. The Dewey library screen on an iPhone.",
+    "icon": "src/assets/images/apps/dewey/icon.png",
+    "screenshot": "src/assets/social/dewey.png",
+    "colors": { "paper": "#F2EEE6", "ink": "#0A0E1A", "accent": "#B4530A" }
+  }
+}
