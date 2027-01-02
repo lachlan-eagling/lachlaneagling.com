@@ -3,17 +3,11 @@ import Layout from "../../layouts/Layout.astro";
 
 import { Image } from "astro:assets";
 import runeIcon from "../../assets/images/apps/rune/icon.png";
-
-const screenshots = [
-    "/assets/rune-screen-1.png", // TODO: upload screenshot 1
-    "/assets/rune-screen-2.png", // TODO: upload screenshot 2
-    "/assets/rune-screen-3.png", // TODO: upload screenshot 3
-];
 ---
 
 <Layout
     title="Rune"
-    description="Distraction-free RSS reader & read-it-later app for iOS. Privacy-focused, local-first, with AI-powered summaries. Available now on the App Store."
+    description="Distraction-free RSS reader and read-it-later app for iPhone. Free for 3 feeds and 20 saved articles. Rune Pro, a subscription, adds unlimited use, AI summaries, tagging and more."
     ogImage={runeIcon.src}
 >
     <div class="app-detail-container">
@@ -53,32 +47,41 @@ const screenshots = [
                 <div class="prose-content">
                     <p>
                         Rune is a privacy-focused RSS reader and read-it-later
-                        app that helps you save, organize, and enjoy articles
-                        without distractions.
+                        app for iPhone that helps you save, organise, and enjoy
+                        articles without distractions.
                     </p>
                     <p>
-                        Privacy by design: All your data is stored locally on
-                        your device. No accounts, no tracking, no external
-                        servers.
+                        No account or sign-up needed. Your feeds and saved
+                        articles are stored on your device, and AI features run
+                        on-device with Apple Intelligence. Rune does use a few
+                        online services, described under
+                        <a href="#privacy">Privacy</a>.
                     </p>
                 </div>
             </section>
 
             <section class="features prose-section">
                 <h2>Features</h2>
+                <p class="features-plan">Free</p>
                 <ul class="styled-list">
-                    <li>Save articles from any app using the share sheet</li>
-                    <li>Subscribe to blogs and news sites via RSS feeds</li>
+                    <li>Subscribe to up to 3 RSS, Atom or JSON feeds</li>
                     <li>
-                        Organise articles with tags, including AI-powered
-                        automatic tagging
+                        Save up to 20 articles, including from other apps using
+                        the share sheet
                     </li>
+                    <li>A clean reader view, with offline reading</li>
+                    <li>Organise articles with tags and search them</li>
+                    <li>Import feed subscriptions from an OPML file</li>
+                </ul>
+                <p class="features-plan">Rune Pro (subscription)</p>
+                <ul class="styled-list">
+                    <li>Unlimited feeds and saved articles</li>
                     <li>
-                        Get AI-generated article summaries powered by Apple
-                        Intelligence
+                        AI article summaries and automatic tagging, on devices
+                        with Apple Intelligence
                     </li>
-                    <li>Search across all your saved content</li>
-                    <li>Import your existing reading list from other apps</li>
+                    <li>Import from Pocket or a list of article links</li>
+                    <li>Digest notifications for new articles</li>
                 </ul>
             </section>
 
@@ -91,45 +94,29 @@ const screenshots = [
                 <div class="roadmap-list">
                     <div class="roadmap-item">
                         <div class="roadmap-marker"></div>
-                        <div class="roadmap-content">
-                            Daily new articles summary
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-marker"></div>
-                        <div class="roadmap-content">
-                            New article notifications
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-marker"></div>
-                        <div class="roadmap-content">Reader mode</div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-marker"></div>
-                        <div class="roadmap-content">Offline support</div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-marker"></div>
-                        <div class="roadmap-content">iPad device support</div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-marker"></div>
                         <div class="roadmap-content">MacOS support</div>
                     </div>
                 </div>
             </section>
 
-            <section class="privacy prose-section">
-                <h2>Privacy Policy</h2>
+            <section id="privacy" class="privacy prose-section">
+                <h2>Privacy</h2>
                 <div class="prose-content">
                     <p>
-                        Rune is designed with privacy at its core. I do not
-                        collect any personal data. All your feeds, articles, and
-                        reading history are stored locally on your device. I do
-                        not track your reading habits or share your data with
-                        third parties.
+                        Rune has no user accounts and no ads. It does rely on
+                        these services:
                     </p>
+                    <ul class="styled-list">
+                        <li>
+                            TelemetryDeck for anonymous usage analytics. It is on
+                            by default and you can turn it off in Settings.
+                        </li>
+                        <li>RevenueCat to manage Rune Pro subscriptions.</li>
+                        <li>
+                            Rune's own reader service, which receives an
+                            article's web address to prepare the reader view.
+                        </li>
+                    </ul>
                     <a href="/apps/rune/privacy" class="action-link"
                         >Read full Privacy Policy →</a
                     >
@@ -373,6 +360,15 @@ const screenshots = [
     .action-link:hover {
         color: var(--color-text-muted);
         transform: translateX(4px);
+    }
+
+    .features-plan {
+        font-family: var(--font-family-mono);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text);
+        margin: 1.5rem 0 1rem;
     }
 
     /* Roadmap */
