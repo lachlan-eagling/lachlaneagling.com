@@ -2,6 +2,10 @@
 
 Personal website for Lachlan Eagling — engineering leader, polyglot dev, indie builder.
 
+## Share cards
+
+See [social share cards](docs/social-cards.md) to change a card or add one for another app.
+
 ## Links
 
 - [lachlaneagling.com](https://lachlaneagling.com)
