@@ -13,5 +13,20 @@
       "src/assets/social/dewey/library.png",
       "src/assets/social/dewey/stats.png"
     ]
+  },
+  "rune": {
+    "name": "Rune",
+    "headline": "Paste a link. Follow the site.",
+    "subtitle": "Follow feeds, save links, tag your reading",
+    "priceLine": "Free to start. Rune Pro is a subscription.",
+    "title": "Rune: paste a link, follow the site",
+    "description": "Rune finds the feed for you. Follow your favourite sites, save links for later and read without distractions on iPhone.",
+    "alt": "Rune: Paste a link. Follow the site. The Add Feed and Inbox screens on two iPhones.",
+    "icon": "src/assets/images/apps/rune/icon.png",
+    "colors": { "paper": "#E8E2D6", "ink": "#0B0B0C", "accent": "#0055B8" },
+    "screenshots": [
+      "src/assets/social/rune/add-feed.png",
+      "src/assets/social/rune/inbox.png"
+    ]
   }
 }
