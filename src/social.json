@@ -28,5 +28,20 @@
       "src/assets/social/rune/add-feed.png",
       "src/assets/social/rune/inbox.png"
     ]
+  },
+  "cuppy": {
+    "name": "Cuppy",
+    "headline": "Convert cups. Skip the maths.",
+    "subtitle": "Choose a cup size, pick an ingredient, get grams or ounces",
+    "priceLine": "Buy it once. No subscription.",
+    "title": "Cuppy: convert cups to grams or ounces",
+    "description": "How much does a quarter cup of brown sugar weigh? Choose your recipe’s cup standard and see the answer in grams or ounces.",
+    "alt": "Cuppy: Convert cups. Skip the maths. Two iPhones show ¼ metric cup of brown sugar at 55 g and 1 US cup of butter at 8.3 oz.",
+    "icon": "src/assets/images/apps/cuppy/icon.png",
+    "colors": { "paper": "#F7F2E8", "ink": "#241F1A", "accent": "#6B4028" },
+    "screenshots": [
+      "src/assets/social/cuppy/brown-sugar.png",
+      "src/assets/social/cuppy/butter.png"
+    ]
   }
 }
