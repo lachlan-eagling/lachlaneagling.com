@@ -13,5 +13,20 @@
       "src/assets/social/dewey/library.png",
       "src/assets/social/dewey/stats.png"
     ]
+  },
+  "cuppy": {
+    "name": "Cuppy",
+    "headline": "Cups in the recipe. Grams on the scale.",
+    "subtitle": "Choose a cup size, pick an ingredient, get grams or ounces",
+    "priceLine": "Buy it once. No subscription.",
+    "title": "Cuppy: convert cups to grams or ounces",
+    "description": "A metric cup of plain flour weighs 150 g. The same cup of honey weighs 360 g.",
+    "alt": "Cuppy: Cups in the recipe. Grams on the scale. Two iPhones show one metric cup of plain flour at 150 g and honey at 360 g.",
+    "icon": "src/assets/images/apps/cuppy/icon.png",
+    "colors": { "paper": "#F7F2E8", "ink": "#241F1A", "accent": "#6B4028" },
+    "screenshots": [
+      "src/assets/social/cuppy/flour.png",
+      "src/assets/social/cuppy/honey.png"
+    ]
   }
 }
