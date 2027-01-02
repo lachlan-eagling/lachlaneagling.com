@@ -2,7 +2,7 @@
 // Usage: npm run social-card -- <slug>
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -64,8 +64,11 @@ export async function render(slug, apps, outDir) {
         if (/<body[^>]*\sdata-overflow/.test(stdout)) {
             throw new Error(`The copy for "${slug}" does not fit on the card. Shorten the headline, subtitle or price line.`);
         }
+        // Chrome exits 0 even when it cannot write, so save to our own folder first and copy from there.
+        const shot = join(work, "card.png");
+        await browse(`--screenshot=${shot}`);
         await mkdir(outDir, { recursive: true });
-        await browse(`--screenshot=${join(outDir, `${slug}.png`)}`);
+        await copyFile(shot, join(outDir, `${slug}.png`));
         await writeFile(join(outDir, `${slug}.hash`), `${await cardHash(apps[slug])}\n`);
     } finally {
         await rm(work, { recursive: true, force: true, maxRetries: 5 });

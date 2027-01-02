@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -20,4 +20,15 @@ test("renders 1200x630", async () => {
     await render("dewey", apps, tmp);
     const png = await readFile(join(tmp, "dewey.png"));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+});
+test("a save that fails is reported and leaves the hash alone", async () => {
+    const image = join(tmp, "dewey.png");
+    await writeFile(join(tmp, "dewey.hash"), "old\n");
+    await chmod(image, 0o444);
+    try {
+        await assert.rejects(render("dewey", apps, tmp), /EACCES|EPERM/);
+        assert.equal(await readFile(join(tmp, "dewey.hash"), "utf8"), "old\n");
+    } finally {
+        await chmod(image, 0o644);
+    }
 });

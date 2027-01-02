@@ -9,7 +9,7 @@ Posting an App Store link in a reply on X shows no preview. A link to a page we 
 ## What gets built (in `lachlaneagling.com`)
 
 - **One card template**, 1200 x 630: app icon and name, headline, one phone screenshot, small price line. The bottom edge stays clear, because X is reported to lay the title over it.
-- **One settings file**, `src/social.json`: per app, the headline, hook, price line, colours, screenshot and version number.
+- **One settings file**, `src/social.json`: per app, the headline, hook, price line, colours, and screenshot.
 - **One command**, `npm run social-card -- dewey`: renders the template with the installed Chrome and saves `public/social/dewey.png`. No new packages.
 - **Page tags**: a page with a card gets `summary_large_image`, the image size and alt text, and its own social title and description. The browser title and search description stay as they are. Other pages are unchanged.
 - **A check** that fails the build test if a configured page is missing a tag or its image.
@@ -52,7 +52,7 @@ Colours follow the App Store images: paper, ink and amber. No gradients.
 
 - The website folder has uncommitted download-tracking work touching `Layout.astro` and `dewey.astro`. This work happens on a separate branch from `origin/main`, so whichever lands second needs a small merge.
 - Until that tracking work ships, installs from a product page link are not credited to the `ny27-x` campaign.
-- X and other sites keep old previews for a while. Raising the version number gives the image a new address.
+- X and other sites keep old previews for a while. The image address includes a fingerprint of the image, so a re-rendered card gets a new one.
 - Going live means pushing to the website's `main` branch, which needs a separate yes.
 
 ## Done when
