@@ -32,3 +32,14 @@ test("a save that fails is reported and leaves the hash alone", async () => {
         await chmod(image, 0o644);
     }
 });
+const phones = (html) => html.match(/<div class="phone/g)?.length;
+const shot = "src/assets/social/dewey/library.png";
+test("draws one phone per screenshot", async () => {
+    assert.equal(phones(await cardHtml({ ...apps.dewey, screenshots: [shot] })), 1);
+    assert.equal(phones(await cardHtml({ ...apps.dewey, screenshots: [shot, shot] })), 2);
+});
+test("only one or two screenshots are accepted", async () => {
+    for (const screenshots of [[], [shot, shot, shot], shot]) {
+        await assert.rejects(cardHtml({ ...apps.dewey, screenshots }), /one or two screenshots|screenshots/);
+    }
+});

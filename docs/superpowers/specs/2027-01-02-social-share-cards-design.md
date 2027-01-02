@@ -14,25 +14,14 @@ Posting an App Store link in a reply on X shows no preview. A link to a page we 
 - **Page tags**: a page with a card gets `summary_large_image`, the image size and alt text, and its own social title and description. The browser title and search description stay as they are. Other pages are unchanged.
 - **A check** that fails the build test if a configured page is missing a tag or its image.
 
-## Dewey copy
+## Dewey card (revised after the first version went live)
 
-- Headline: "Finally get through that pile of books."
-- Social title: "Dewey: get through that pile of books"
-- Hook: "Dewey helps you read a little each day, with timers, streaks and goals. No account, no feed."
-- Price line on the card: "Subscription app. 7-day free trial for eligible new subscribers."
-
-```text
-+----------------------------------------------------------+
-| [icon] Dewey                              +-----------+  |
-|                                           |           |  |
-| Finally get through                       |  phone    |  |
-| that pile of books.                       |  library  |  |
-|                                           |  shot     |  |
-| Private book tracker for iPhone and iPad  |           |  |
-| Subscription app. 7-day free trial...     |           |  |
-|                                           +-----------+  |
-+----------------------------------------------------------+
-```
+- Headline: "Track every page. Keep it to yourself."
+- Social title: "Dewey: track every page, privately"
+- Hook: "Scan your books, time your reading and build a streak. A private tracker for iPhone and iPad."
+- Line under the headline: "Scan books, time your reading, build a streak"
+- Price line: "Try it free for 7 days, then subscribe."
+- Layout: text on the left; two iPhones drawn in CSS, overlapped at angles and running off the bottom. The text keeps the bottom 100 px clear.
 
 Colours follow the App Store images: paper, ink and amber. No gradients.
 

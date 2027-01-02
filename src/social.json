@@ -1,14 +1,17 @@
 {
   "dewey": {
     "name": "Dewey",
-    "headline": "Finally get through that pile of books.",
-    "subtitle": "Private book tracker for iPhone and iPad",
-    "priceLine": "Subscription app. 7-day free trial for eligible new subscribers.",
-    "title": "Dewey: get through that pile of books",
-    "description": "Dewey helps you read a little each day, with timers, streaks and goals. No account, no feed.",
-    "alt": "Dewey: Finally get through that pile of books. The Dewey library screen on an iPhone.",
+    "headline": "Track every page. Keep it to yourself.",
+    "subtitle": "Scan books, time your reading, build a streak",
+    "priceLine": "Try it free for 7 days, then subscribe.",
+    "title": "Dewey: track every page, privately",
+    "description": "Scan your books, time your reading and build a streak. A private tracker for iPhone and iPad.",
+    "alt": "Dewey: Track every page. Keep it to yourself. The Dewey library and stats screens on two iPhones.",
     "icon": "src/assets/images/apps/dewey/icon.png",
-    "screenshot": "src/assets/social/dewey.png",
-    "colors": { "paper": "#F2EEE6", "ink": "#0A0E1A", "accent": "#B4530A" }
+    "colors": { "paper": "#F2EEE6", "ink": "#0A0E1A", "accent": "#B4530A" },
+    "screenshots": [
+      "src/assets/social/dewey/library.png",
+      "src/assets/social/dewey/stats.png"
+    ]
   }
 }
